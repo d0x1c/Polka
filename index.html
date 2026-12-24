@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Полка · Склад</title>
+<script>
+  // Загружаем тему до отрисовки страницы.
+  try {
+    if (localStorage.getItem('polka.theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+  } catch {}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="top">
+<div class="logo"><svg viewBox="0 0 32 32" style="stroke:none;fill:currentColor"><path d="M1 3h8v11H1zm10 0h8v11h-8zm10 0h8v11h-8zM0 16h32v3H0zm1 5h13v8H1zm15 0h13v8H16z"/></svg>Полка</div>
+<nav><button class="active" onclick="page(false)" data-icon="shelf">Остатки</button><button onclick="page(true)" data-icon="history">Журнал движений</button></nav>
+<div class="shop" data-icon="shop">Склад магазина</div>
+<button type="button" id="themeSwitch" aria-label="Тёмная тема" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+  <span>Тёмная тема</span>
+</button>
+</div>
+</header>
+<main>
+<div class="bar">
+<h1 id="title1">Остатки на складе</h1>
+<div class="actions">
+<button onclick="edit('new')" data-icon="plus">Добавить товар</button>
+<button onclick="edit('count')" data-icon="check">Инвентаризация</button>
+<button onclick="edit('out')" data-icon="out">Расход</button>
+<button class="primary" onclick="edit('in')" data-icon="in">Приход</button>
+</div>
+</div>
+<section id="stats" aria-label="Показатели склада"></section>
+<div class="panel">
+<div class="bar tools">
+<div class="search" data-icon="search"><input id="q" type="search" placeholder="Название или артикул" aria-label="Поиск по названию или артикулу" oninput="render()"></div>
+<select id="filter" aria-label="Фильтр остатков" onchange="render()"><option>Все остатки</option><option>К пополнению</option><option>Нет в наличии</option></select>
+<button class="export" onclick="downloadCSV()" data-icon="download">Скачать CSV</button>
+</div>
+<table id="grid"></table>
+<div id="empty" hidden>По вашему запросу ничего не найдено</div>
+<footer><div id="total" role="status">Загрузка…</div>
+<div id="paging" class="pages" hidden><button id="prev" onclick="draw(index-limit)" aria-label="Назад" data-icon="left"></button><button id="next" onclick="draw(index+limit)" aria-label="Далее" data-icon="right"></button></div>
+</footer>
+</div>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+<form id="f">
+<div class="bar"><h2 id="heading"></h2><button class="close" type="button" onclick="modal.close()" data-icon="close" aria-label="Закрыть"></button></div>
+<div id="fields"></div>
+<div role="alert" id="err"></div>
+<button class="primary" id="save">Сохранить</button>
+</form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
+
