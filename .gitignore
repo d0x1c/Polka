@@ -1,6 +1,5 @@
 stock.db
 stock.db-*
-Stock.exe
 *.pdb
 .vs/
 bin/
